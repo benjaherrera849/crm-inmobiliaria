@@ -1,0 +1,596 @@
+---
+import Icono from './Icono.astro';
+import SelectorCampo from './SelectorCampo.astro';
+import { CAPTACION_STAGES } from '../types/crm';
+
+const stageOptions = CAPTACION_STAGES.map((stage) => ({ value: stage, label: stage }));
+---
+
+<dialog
+  class="drawer-dialog"
+  data-lead-drawer
+  aria-label="Detalle de oportunidad"
+>
+  <div class="drawer-shell">
+    <header class="drawer-head">
+      <div class="drawer-head-top">
+        <div class="drawer-meta">
+          <span class="badge badge-neutral" data-lead-origin></span>
+          <span class="drawer-pipeline" data-lead-pipeline></span>
+        </div>
+        <button
+          type="button"
+          class="btn-icon"
+          data-lead-close
+          aria-label="Cerrar panel de lead"
+        >
+          <Icono name="x" size={16} />
+        </button>
+      </div>
+
+      <h2 class="drawer-title" data-lead-name></h2>
+      <p class="drawer-sub" data-lead-created></p>
+
+      <div
+        role="tablist"
+        aria-label="Vista del lead"
+        class="segmented-tabs drawer-tabs"
+        data-sliding-tabs="pill"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="is-active"
+          data-lead-tab="detalle"
+        >
+          Detalle
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          data-lead-tab="whatsapp"
+        >
+          <Icono name="whatsapp" size={13} />
+          <span>WhatsApp</span>
+          <span class="wa-unread-dot tabular-nums is-hidden" data-lead-unread>0</span>
+        </button>
+      </div>
+    </header>
+
+    {/* Pestaña 1: Datos de contacto, etapa, propiedad asociada, nota rápida y timeline */}
+    <div class="drawer-scroll" data-lead-panel="detalle">
+      <section class="drawer-section">
+        <div class="section-row-head">
+          <h3>Contacto</h3>
+          <div class="quick-actions-row">
+            <a
+              href="#"
+              class="btn-icon"
+              data-lead-call
+              aria-label="Llamar al lead"
+              title="Llamar"
+            >
+              <Icono name="phone" size={15} />
+            </a>
+            <button
+              type="button"
+              class="btn-icon is-wa"
+              data-lead-go-wa
+              aria-label="Ir al chat de WhatsApp"
+              title="Abrir chat"
+            >
+              <Icono name="whatsapp" size={15} />
+            </button>
+          </div>
+        </div>
+
+        <div class="contact-links">
+          <a href="#" class="contact-link" data-lead-phone-link>
+            <Icono name="phone" size={15} />
+            <span data-lead-phone></span>
+          </a>
+          <a href="#" class="contact-link" data-lead-email-link>
+            <Icono name="mail" size={15} />
+            <span class="truncate" data-lead-email></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="drawer-section">
+        <label for="drawer-lead-stage" class="section-eyebrow">Etapa</label>
+        <div class="stage-select-wrap">
+          <SelectorCampo
+            id="drawer-lead-stage"
+            name="stage"
+            options={stageOptions}
+            ariaLabel="Etapa del lead"
+            selectAttr="data-lead-stage-select"
+          />
+        </div>
+        <div class="assigned-row">
+          <span class="avatar" data-lead-agent-initials></span>
+          <span class="assigned-text" data-lead-agent-name></span>
+        </div>
+      </section>
+
+      <section class="drawer-section">
+        <h3 class="section-eyebrow">Propiedad asociada</h3>
+        <div class="property-preview-box">
+          <p class="prop-preview-title" data-lead-prop-title></p>
+          <p class="prop-preview-address" data-lead-prop-address></p>
+          <div class="prop-preview-specs tabular-nums" data-lead-prop-specs></div>
+        </div>
+      </section>
+
+      <section class="drawer-section is-last">
+        <h3 class="section-eyebrow">Actividad</h3>
+
+        <form class="note-card" data-lead-note-form>
+          <label for="lead-quick-note" class="sr-only">Agregar nota rápida</label>
+          <textarea
+            id="lead-quick-note"
+            name="note"
+            rows="3"
+            placeholder="Escribí una nota rápida..."
+            class="note-textarea"
+            data-lead-note-input
+          ></textarea>
+          <div class="note-footer">
+            <button
+              type="submit"
+              class="btn btn-primary btn-sm"
+              disabled
+              data-lead-note-submit
+            >
+              <Icono name="plus" size={14} />
+              <span>Agregar nota</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="activity-timeline" data-lead-timeline></div>
+      </section>
+    </div>
+
+    {/* Pestaña 2: Conversación WhatsApp con historial, respuestas rápidas y envío */}
+    <div class="wa-panel is-hidden" data-lead-panel="whatsapp">
+      <div class="wa-panel-bar">
+        <span class="truncate" data-lead-wa-phone></span>
+        <a
+          href="#"
+          target="_blank"
+          rel="noreferrer noopener"
+          class="wa-external-link"
+          data-lead-wa-external
+        >
+          <span>Abrir en WhatsApp</span>
+          <Icono name="external-link" size={12} />
+        </a>
+      </div>
+
+      <div class="wa-messages" data-lead-wa-messages></div>
+
+      <div class="wa-composer">
+        <div class="wa-quick-replies" data-lead-quick-replies></div>
+        <form class="wa-form" data-lead-wa-form>
+          <label for="wa-message-input" class="sr-only">Escribir mensaje de WhatsApp</label>
+          <input
+            id="wa-message-input"
+            type="text"
+            placeholder="Escribí una respuesta..."
+            class="field-input wa-input"
+            data-lead-wa-input
+          />
+          <button type="submit" class="btn btn-whatsapp btn-sm" disabled data-lead-wa-send>
+            <Icono name="send" size={14} />
+            <span>Enviar</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  /* Estructura interna vertical del drawer para mantener cabecera fija y cuerpo scrolleable */
+  .drawer-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .drawer-head {
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .drawer-head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .drawer-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .drawer-pipeline {
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .drawer-title {
+    margin-top: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .drawer-sub {
+    margin-top: 0.15rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .drawer-tabs {
+    margin-top: 0.875rem;
+  }
+
+  /* Contador blanco/verde dentro de la pestaña WhatsApp cuando hay mensajes sin leer */
+  .wa-unread-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.125rem;
+    height: 1.125rem;
+    padding: 0 0.25rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-whatsapp);
+    color: #ffffff;
+    font-size: 0.625rem;
+    font-weight: 700;
+  }
+
+  /* Área scrolleable de la pestaña Detalle */
+  .drawer-scroll {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .drawer-section {
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .drawer-section.is-last {
+    border-bottom: 0;
+  }
+
+  .section-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .section-row-head h3,
+  .section-eyebrow {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+  }
+
+  .quick-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .is-wa:hover {
+    border-color: var(--color-border-whatsapp);
+    background-color: var(--color-whatsapp-soft);
+    color: var(--color-whatsapp);
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin-top: 0.875rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .contact-link:hover {
+    color: var(--color-primary);
+  }
+
+  .stage-select-wrap {
+    margin-top: 0.75rem;
+  }
+
+  .assigned-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .assigned-text {
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  /* Tarjeta suave de resumen de propiedad asociada dentro del drawer blanco */
+  .property-preview-box {
+    margin-top: 0.75rem;
+    padding: 0.875rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-soft);
+  }
+
+  .prop-preview-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .prop-preview-address {
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .prop-preview-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.875rem;
+    margin-top: 0.625rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .prop-preview-specs :global(strong) {
+    color: var(--color-foreground);
+  }
+
+  /* Tarjeta para escribir notas rápidas */
+  .note-card {
+    margin-top: 0.875rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-soft);
+  }
+
+  .note-textarea {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--color-foreground);
+    font-size: 0.875rem;
+    resize: none;
+  }
+
+  .note-textarea:focus {
+    outline: none;
+  }
+
+  .note-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* Línea vertical de actividades del lead (elementos creados dinámicamente con :global) */
+  .activity-timeline {
+    margin-top: 1.25rem;
+  }
+
+  .activity-timeline :global(.timeline-item) {
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+    padding-bottom: 1.125rem;
+  }
+
+  .activity-timeline :global(.timeline-item:not(:last-child)::before) {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    top: 1.75rem;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--color-border);
+  }
+
+  .activity-timeline :global(.timeline-dot) {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-card);
+    color: var(--color-muted-foreground);
+  }
+
+  .activity-timeline :global(.timeline-title) {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .activity-timeline :global(.timeline-desc) {
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--color-muted-foreground);
+  }
+
+  .activity-timeline :global(.timeline-date) {
+    margin-top: 0.2rem;
+    font-size: 0.6875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  /* Pestaña WhatsApp: barra superior, historial scrolleable y compositor fijo abajo */
+  .wa-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .wa-panel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-surface-soft);
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .wa-external-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex-shrink: 0;
+    font-weight: 600;
+    color: var(--color-whatsapp);
+    text-decoration: none;
+  }
+
+  .wa-external-link:hover {
+    text-decoration: underline;
+  }
+
+  .wa-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background-color: var(--color-surface-soft);
+  }
+
+  .wa-messages :global(.wa-empty) {
+    margin: auto 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .wa-messages :global(.wa-bubble-row) {
+    display: flex;
+  }
+
+  .wa-messages :global(.wa-bubble-row.is-outbound) {
+    justify-content: flex-end;
+  }
+
+  .wa-messages :global(.wa-bubble) {
+    max-width: 85%;
+    padding: 0.625rem 0.875rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .wa-messages :global(.wa-bubble.is-inbound) {
+    border: 1px solid var(--color-border);
+    border-bottom-left-radius: 0.25rem;
+    background-color: var(--color-card);
+  }
+
+  .wa-messages :global(.wa-bubble.is-outbound) {
+    border-bottom-right-radius: 0.25rem;
+    background-color: var(--color-whatsapp);
+    color: #ffffff;
+  }
+
+  .wa-messages :global(.wa-bubble-meta) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+    font-size: 0.625rem;
+    opacity: 0.78;
+  }
+
+  .wa-composer {
+    padding: 0.875rem 1rem;
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-card);
+  }
+
+  .wa-quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .wa-quick-replies :global(.wa-reply-chip) {
+    max-width: 100%;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-soft);
+    color: var(--color-muted-foreground);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition:
+      border-color 150ms ease,
+      color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .wa-quick-replies :global(.wa-reply-chip:hover) {
+    border-color: var(--color-border-whatsapp);
+    background-color: var(--color-whatsapp-soft);
+    color: var(--color-whatsapp);
+  }
+
+  .wa-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .wa-input {
+    flex: 1;
+  }
+</style>
