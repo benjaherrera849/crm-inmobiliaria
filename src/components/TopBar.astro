@@ -1,0 +1,151 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import Icono from './Icono.astro';
+import { AGENTE_ACTUAL_ID, AGENTES, CRM_BRAND, CRM_NAV } from '../data/sitio';
+
+interface Props {
+  pathname: string;
+}
+
+const { pathname } = Astro.props;
+const limpio = pathname.replace(/\/$/, '') || '/';
+const tituloActual = CRM_NAV.find((item) => item.href === limpio)?.label ?? 'CRM';
+const agenteActual = AGENTES.find((a) => a.id === AGENTE_ACTUAL_ID) ?? AGENTES[0]!;
+---
+
+<header class="crm-topbar">
+  <div class="topbar-left">
+    <a href="/" class="mobile-brand" aria-label={CRM_BRAND.fullName}>
+      <BrandLogo brandName={CRM_BRAND.fullName} variant="full" />
+    </a>
+    <span class="desktop-section-title">{tituloActual}</span>
+  </div>
+
+  <div class="topbar-actions">
+    <button
+      type="button"
+      class="btn btn-outline btn-sm"
+      data-reset-demo-btn
+      title="Restaurar datos iniciales de la demo"
+    >
+      <Icono name="rotate-ccw" size={14} />
+      <span class="reset-label">Reiniciar demo</span>
+    </button>
+
+    <button type="button" class="btn btn-primary advanced-hover" data-open-create-lead>
+      <Icono name="plus" size={15} />
+      <span>Nuevo lead</span>
+    </button>
+
+    <span
+      class="avatar topbar-avatar"
+      title={agenteActual.name}
+      aria-label={`Agente: ${agenteActual.name}`}
+    >
+      {agenteActual.initials}
+    </span>
+  </div>
+</header>
+
+<script>
+  import { abrirNuevoLead, resetDemoState } from '../utils/crm-store';
+  import { notifyToast } from '../utils/toast';
+
+  document.querySelector('[data-open-create-lead]')?.addEventListener('click', () => {
+    abrirNuevoLead();
+  });
+
+  document.querySelector('[data-reset-demo-btn]')?.addEventListener('click', () => {
+    resetDemoState();
+    notifyToast({
+      title: 'Datos demo restaurados',
+      description: 'Se restablecieron leads, propiedades y cobros iniciales.',
+    });
+  });
+</script>
+
+<style>
+  /* Barra superior fija sobre crema translúcida con blur suave al hacer scroll */
+  .crm-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: 4rem;
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background-color: rgba(250, 246, 238, 0.92);
+    backdrop-filter: blur(10px);
+  }
+
+  .topbar-left {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    text-decoration: none;
+  }
+
+  .desktop-section-title {
+    display: none;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .reset-label {
+    display: none;
+  }
+
+  .topbar-avatar {
+    display: none;
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.6875rem;
+  }
+
+  @media (min-width: 640px) {
+    .crm-topbar {
+      padding: 0 1.5rem;
+    }
+
+    .reset-label {
+      display: inline;
+    }
+
+    .topbar-avatar {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .crm-topbar {
+      padding: 0 2rem;
+    }
+
+    .mobile-brand,
+    .topbar-avatar {
+      display: none;
+    }
+
+    .desktop-section-title {
+      display: block;
+    }
+  }
+</style>

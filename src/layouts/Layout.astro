@@ -1,0 +1,145 @@
+---
+import '../styles/global.css';
+import SidebarNav from '../components/SidebarNav.astro';
+import TopBar from '../components/TopBar.astro';
+import DrawerDetalleLead from '../components/DrawerDetalleLead.astro';
+import DrawerNuevoLead from '../components/DrawerNuevoLead.astro';
+import Toast from '../components/Toast.astro';
+import { AGENTES, CRM_BRAND } from '../data/sitio';
+import { construirPropiedadesIniciales } from '../data/propiedades';
+import { construirCobrosIniciales, construirLeadsIniciales } from '../data/crm-demo';
+import type { CrmEstado } from '../types/crm';
+
+interface Props {
+  title?: string;
+}
+
+const { title = CRM_BRAND.shortTag } = Astro.props;
+const pathname = Astro.url.pathname;
+const gtmId = CRM_BRAND.gtmId;
+
+const propiedades = await construirPropiedadesIniciales();
+const seedInicial: CrmEstado = {
+  agentes: AGENTES,
+  propiedades,
+  leads: construirLeadsIniciales(propiedades),
+  rentCharges: construirCobrosIniciales(),
+};
+---
+
+<!doctype html>
+<html lang="es-AR" data-gtm-id={gtmId || undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${title} | ${CRM_BRAND.fullName}`}</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#faf6ee" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <a href="#contenido-crm" class="skip-link">Saltar al contenido</a>
+
+    <div class="crm-shell">
+      <SidebarNav pathname={pathname} />
+
+      <div class="crm-main-col">
+        <TopBar pathname={pathname} />
+        <main id="contenido-crm" class="crm-main">
+          <slot />
+        </main>
+      </div>
+    </div>
+
+    <DrawerDetalleLead />
+    <DrawerNuevoLead />
+    <Toast />
+
+    <script type="application/json" data-crm-seed set:html={JSON.stringify(seedInicial)} />
+
+    <script>
+      import { initHoverMagnetico } from '../utils/hover-magnetico';
+      import { initSelectoresCampo } from '../utils/selectores-campo';
+      import { initSelectoresDeslizables } from '../utils/selectores-deslizables';
+      import { initDrawersLead } from '../utils/drawers-lead';
+
+      initHoverMagnetico();
+      initSelectoresDeslizables();
+      initSelectoresCampo();
+      initDrawersLead();
+    </script>
+
+    {
+      gtmId && (
+        /* Inyecta Google Tag Manager en el CRM solo si PUBLIC_GTM_ID está definido en .env */
+        <script is:inline define:vars={{ gtmId }}>
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+          document.head.appendChild(s);
+        </script>
+      )
+    }
+  </body>
+</html>
+
+<style>
+  /* Enlace accesible oculto hasta recibir foco por teclado */
+  .skip-link {
+    position: fixed;
+    top: -4rem;
+    left: 1rem;
+    z-index: 90;
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--shadow-float);
+    transition: top 150ms ease;
+  }
+
+  .skip-link:focus {
+    top: 0.75rem;
+  }
+
+  .crm-shell {
+    min-height: 100dvh;
+    background-color: var(--color-background);
+  }
+
+  /* Deja espacio para la barra fija inferior en móvil y para la sidebar izquierda en >= 768px */
+  .crm-main {
+    width: 100%;
+    max-width: 100rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem calc(6.5rem + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 640px) {
+    .crm-main {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .crm-main-col {
+      padding-left: 4.5rem;
+    }
+
+    .crm-main {
+      padding: 1.75rem 2rem 2.5rem;
+    }
+  }
+</style>

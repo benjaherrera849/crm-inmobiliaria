@@ -1,0 +1,172 @@
+---
+---
+
+<div
+  id="toast-region"
+  class="toast-region"
+  popover="manual"
+  aria-live="polite"
+  aria-atomic="true"
+></div>
+
+<script>
+  import type { ToastMensaje } from '../types/ui';
+
+  // Escucha avisos globales disparados con notifyToast() en el Top Layer (popover="manual")
+  // para renderizar siempre por encima de cualquier <dialog> lateral o modal abierto.
+  const region = document.getElementById('toast-region') as HTMLElement | null;
+
+  function abrirPopover() {
+    if (!region || typeof region.showPopover !== 'function') return;
+    try {
+      if (!region.matches(':popover-open')) region.showPopover();
+    } catch {
+      // Respaldo fijo para navegadores sin Popover API.
+    }
+  }
+
+  function cerrarPopoverSiVacio() {
+    if (!region || region.childElementCount > 0 || typeof region.hidePopover !== 'function') return;
+    try {
+      if (region.matches(':popover-open')) region.hidePopover();
+    } catch {
+      // Sin efecto si el popover ya estaba cerrado.
+    }
+  }
+
+  function mostrarAviso(datos: ToastMensaje) {
+    if (!region) return;
+
+    const tarjeta = document.createElement('div');
+    tarjeta.className = `toast-item ${datos.type === 'error' ? 'is-error' : 'is-success'}`;
+    tarjeta.setAttribute('role', datos.type === 'error' ? 'alert' : 'status');
+
+    const cuerpo = document.createElement('div');
+    cuerpo.className = 'toast-body';
+
+    const titulo = document.createElement('p');
+    titulo.className = 'toast-title';
+    titulo.textContent = datos.title;
+    cuerpo.appendChild(titulo);
+
+    if (datos.description) {
+      const texto = document.createElement('p');
+      texto.className = 'toast-desc';
+      texto.textContent = datos.description;
+      cuerpo.appendChild(texto);
+    }
+
+    tarjeta.appendChild(cuerpo);
+
+    if (datos.actionLabel && datos.actionEvent) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toast-action';
+      btn.textContent = datos.actionLabel;
+      const evt = datos.actionEvent;
+      btn.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent(evt.name, { detail: evt.detail }));
+        tarjeta.remove();
+        cerrarPopoverSiVacio();
+      });
+      tarjeta.appendChild(btn);
+    }
+
+    region.appendChild(tarjeta);
+    abrirPopover();
+
+    window.setTimeout(() => {
+      tarjeta.classList.add('is-leaving');
+      window.setTimeout(() => {
+        tarjeta.remove();
+        cerrarPopoverSiVacio();
+      }, 220);
+    }, datos.duration ?? 3800);
+  }
+
+  window.addEventListener('app:toast', (event) => {
+    const { detail } = event as CustomEvent<ToastMensaje>;
+    if (detail?.title) mostrarAviso(detail);
+  });
+</script>
+
+<style>
+  /* Contenedor fijo arriba a la derecha en Top Layer */
+  .toast-region {
+    position: fixed;
+    inset: 1rem 1rem auto auto;
+    z-index: 80;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: min(23rem, calc(100vw - 2rem));
+    pointer-events: none;
+  }
+
+  .toast-region:not(:popover-open):empty {
+    display: none;
+  }
+
+  /* Tarjeta blanca del aviso con acento naranja (éxito) o rojo (error) */
+  .toast-region :global(.toast-item) {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-primary);
+    background-color: var(--color-card);
+    color: var(--color-foreground);
+    box-shadow: var(--shadow-float);
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease;
+  }
+
+  .toast-region :global(.toast-item.is-error) {
+    border-left-color: var(--color-destructive);
+  }
+
+  .toast-region :global(.toast-item.is-leaving) {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  .toast-region :global(.toast-body) {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .toast-region :global(.toast-title) {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .toast-region :global(.toast-desc) {
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--color-muted-foreground);
+  }
+
+  .toast-region :global(.toast-action) {
+    flex-shrink: 0;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-soft);
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>

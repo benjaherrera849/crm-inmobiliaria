@@ -1,0 +1,193 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import Icono from './Icono.astro';
+import { AGENTE_ACTUAL_ID, AGENTES, CRM_BRAND, CRM_NAV } from '../data/sitio';
+
+interface Props {
+  pathname: string;
+}
+
+const { pathname } = Astro.props;
+const limpio = pathname.replace(/\/$/, '') || '/';
+const agenteActual = AGENTES.find((a) => a.id === AGENTE_ACTUAL_ID) ?? AGENTES[0]!;
+const hrefItem = (href: string) => (href === '/pipeline' ? '/pipeline?tipo=captacion' : href);
+const esActivo = (href: string) => limpio === href;
+---
+
+{/* Sidebar fija izquierda solo visible en tablet/desktop (>= 768px) */}
+<aside class="crm-sidebar" aria-label="Menú lateral del CRM">
+  <a href="/" class="sidebar-brand" aria-label={`${CRM_BRAND.fullName} — ir a Hoy`}>
+    <BrandLogo brandName={CRM_BRAND.fullName} variant="mark" />
+  </a>
+
+  <nav aria-label="Navegación principal" class="sidebar-nav">
+    {
+      CRM_NAV.map((item) => {
+        const activo = esActivo(item.href);
+        return (
+          <a
+            href={hrefItem(item.href)}
+            aria-label={item.label}
+            title={item.label}
+            aria-current={activo ? 'page' : undefined}
+            class:list={['sidebar-link', { 'is-active': activo }]}
+          >
+            <Icono name={item.icon} size={19} />
+          </a>
+        );
+      })
+    }
+  </nav>
+
+  <div class="sidebar-foot">
+    <span class="avatar avatar-lg" title={agenteActual.name} aria-label={`Agente: ${agenteActual.name}`}>
+      {agenteActual.initials}
+    </span>
+  </div>
+</aside>
+
+{/* Barra de navegación inferior fija exclusiva de móvil (< 768px) */}
+<nav aria-label="Navegación principal móvil" class="mobile-bottom-nav">
+  {
+    CRM_NAV.map((item) => {
+      const activo = esActivo(item.href);
+      return (
+        <a
+          href={hrefItem(item.href)}
+          aria-current={activo ? 'page' : undefined}
+          class:list={['mobile-nav-link', { 'is-active': activo }]}
+        >
+          <Icono name={item.icon} size={19} />
+          <span>{item.label}</span>
+        </a>
+      );
+    })
+  }
+</nav>
+
+<style>
+  /* Sidebar fija de 72px en blanco para despegar sobre el fondo crema marfil */
+  .crm-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 40;
+    display: none;
+    width: 4.5rem;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0;
+    border-right: 1px solid var(--color-border);
+    background-color: var(--color-card);
+  }
+
+  .sidebar-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.15rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: opacity 150ms ease;
+  }
+
+  .sidebar-brand:hover {
+    opacity: 0.85;
+  }
+
+  /* Columna centrada de accesos principales */
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .sidebar-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-md);
+    color: var(--color-muted-foreground);
+    text-decoration: none;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .sidebar-link:hover {
+    background-color: var(--color-hover);
+    color: var(--color-foreground);
+  }
+
+  .sidebar-link.is-active {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+  }
+
+  /* Barra lateral naranja sutil que refuerza qué sección está activa */
+  .sidebar-link.is-active::before {
+    content: '';
+    position: absolute;
+    left: -0.95rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 3px;
+    border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+    background-color: var(--color-brand);
+  }
+
+  .sidebar-foot {
+    margin-top: auto;
+  }
+
+  .avatar-lg {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.6875rem;
+  }
+
+  /* Barra inferior móvil de 5 ítems sobre crema suave con safe-area */
+  .mobile-bottom-nav {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: calc(4.25rem + env(safe-area-inset-bottom));
+    padding: 0 0.5rem env(safe-area-inset-bottom);
+    border-top: 1px solid var(--color-border);
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--color-muted-foreground);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .mobile-nav-link.is-active {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    .crm-sidebar {
+      display: flex;
+    }
+
+    .mobile-bottom-nav {
+      display: none;
+    }
+  }
+</style>
