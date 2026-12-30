@@ -1,0 +1,504 @@
+---
+import Icono from '../Icono.astro';
+import AnaliticaWeb from './AnaliticaWeb.astro';
+---
+
+<div data-dashboard-view>
+  <header class="page-head">
+    <div>
+      <h1>Dashboard</h1>
+      <p data-dash-subtitle>Una lectura simple del negocio, sin ruido.</p>
+    </div>
+
+    <div
+      role="group"
+      aria-label="Período"
+      class="segmented-tabs period-tabs"
+      data-sliding-tabs="pill"
+    >
+      <button type="button" data-dash-period="7">7d</button>
+      <button type="button" class="is-active" data-dash-period="30">30d</button>
+      <button type="button" data-dash-period="90">90d</button>
+    </div>
+  </header>
+
+  <div class="views-bar">
+    <div
+      role="group"
+      aria-label="Vista del dashboard"
+      class="segmented-tabs view-tabs"
+      data-sliding-tabs="pill"
+    >
+      <button type="button" class="is-active" data-dash-tab="negocio">Negocio</button>
+      <button type="button" data-dash-tab="propiedades">Propiedades</button>
+      <button type="button" data-dash-tab="web">Sitio web</button>
+    </div>
+  </div>
+
+  {/* Subvista 1: Negocio */}
+  <div data-dash-panel="negocio">
+    <div class="two-cols-grid">
+      <section class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>Leads por origen</h2>
+            <p data-biz-total-sub>0 leads en el período</p>
+          </div>
+          <span class="badge badge-brand tabular-nums" data-biz-portal-share>0% portales</span>
+        </div>
+
+        <div class="origin-list" data-biz-origins></div>
+
+        <p class="panel-foot" data-biz-conversion-note></p>
+      </section>
+
+      <section class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>Conversión por etapa</h2>
+            <p data-biz-sale-sub>Pipeline de venta · 0 leads</p>
+          </div>
+        </div>
+
+        <div class="funnel-list" data-biz-funnel></div>
+      </section>
+    </div>
+
+    <div class="three-cols-grid">
+      <section class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>Primera respuesta</h2>
+            <p>Tiempo promedio</p>
+          </div>
+        </div>
+        <div class="stat-bottom">
+          <p class="stat-big tabular-nums" data-biz-response>Sin datos</p>
+          <Icono name="clock" size={20} class="stat-icon" />
+        </div>
+      </section>
+
+      <section class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>Sin seguimiento</h2>
+            <p>Pendientes de retomar</p>
+          </div>
+        </div>
+        <div class="stat-bottom">
+          <div>
+            <p class="stat-big tabular-nums" data-biz-stale>0</p>
+            <p class="stat-caption">Requieren atención hoy</p>
+          </div>
+          <Icono name="alert-triangle" size={20} class="stat-icon" />
+        </div>
+      </section>
+
+      <section class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>Propiedades del mes</h2>
+            <p>Diciembre 2026</p>
+          </div>
+        </div>
+        <div class="month-split">
+          <div>
+            <span class="month-label">
+              <Icono name="building-2" size={14} />
+              <span>Captadas</span>
+            </span>
+            <p class="stat-big tabular-nums" data-biz-captured>0</p>
+          </div>
+          <div class="month-divider">
+            <span class="month-label">
+              <Icono name="check-circle" size={14} />
+              <span>Cerradas</span>
+            </span>
+            <p class="stat-big tabular-nums" data-biz-closed>0</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  {/* Subvista 2: Propiedades */}
+  <div class="props-panel-stack is-hidden" data-dash-panel="propiedades">
+    <div class="three-cols-grid no-top">
+      <section class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>Promedio publicitadas</h2>
+            <p data-prop-adv-sub>0 propiedades con pauta</p>
+          </div>
+        </div>
+        <div class="stat-bottom">
+          <div>
+            <p class="stat-big tabular-nums" data-prop-adv-avg>0,0</p>
+            <p class="stat-caption" data-prop-period-note>consultas / propiedad</p>
+          </div>
+          <Icono name="megaphone" size={20} class="text-primary" />
+        </div>
+      </section>
+
+      <section class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>Promedio sin pauta</h2>
+            <p data-prop-org-sub>0 propiedades sin publicidad</p>
+          </div>
+        </div>
+        <div class="stat-bottom">
+          <div>
+            <p class="stat-big tabular-nums" data-prop-org-avg>0,0</p>
+            <p class="stat-caption" data-prop-period-note-org>consultas / propiedad</p>
+          </div>
+          <Icono name="building-2" size={20} class="stat-icon" />
+        </div>
+      </section>
+
+      <section class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>Impacto de publicidad</h2>
+            <p>Publicitadas vs. sin pauta</p>
+          </div>
+        </div>
+        <div class="stat-bottom">
+          <div>
+            <p class="stat-big tabular-nums" data-prop-lift>—</p>
+            <p class="stat-caption">más consultas en promedio</p>
+          </div>
+          <Icono name="trending-up" size={20} class="text-primary" />
+        </div>
+      </section>
+    </div>
+
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <h2>Consultas promedio: publicitadas vs. sin pauta</h2>
+          <p data-prop-comp-sub>Comparativa del período</p>
+        </div>
+      </div>
+
+      <div class="comp-bars" data-prop-comp-bars></div>
+    </section>
+
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <h2>Detalle por propiedad</h2>
+          <p>Canales de publicidad activos, consultas y visitas en el período</p>
+        </div>
+        <div
+          role="group"
+          aria-label="Filtrar propiedades"
+          class="segmented-tabs"
+          data-sliding-tabs="pill"
+        >
+          <button type="button" class="is-active" data-prop-filter="todas">Todas</button>
+          <button type="button" data-prop-filter="publicitadas">Publicitadas</button>
+          <button type="button" data-prop-filter="sin-pauta">Sin pauta</button>
+        </div>
+      </div>
+
+      <div class="prop-perf-rows" data-prop-perf-rows></div>
+    </section>
+  </div>
+
+  {/* Subvista 3: Sitio web */}
+  <div class="is-hidden" data-dash-panel="web">
+    <AnaliticaWeb />
+  </div>
+</div>
+
+<script>
+  import { initPanelDashboard } from '../../utils/panel-dashboard';
+  initPanelDashboard();
+</script>
+
+<style>
+  .period-tabs,
+  .view-tabs {
+    background-color: var(--color-card);
+  }
+
+  .views-bar {
+    margin-bottom: 1.25rem;
+  }
+
+  .two-cols-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .three-cols-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .three-cols-grid.no-top {
+    margin-top: 0;
+  }
+
+  .props-panel-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .origin-list,
+  .funnel-list,
+  .comp-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .origin-list :global(.origin-row) {
+    display: grid;
+    grid-template-columns: 5.75rem minmax(0, 1fr) 3.75rem;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .origin-list :global(.origin-label) {
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .origin-list :global(.origin-track),
+  .comp-bars :global(.comp-track) {
+    height: 0.55rem;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+  }
+
+  .origin-list :global(.origin-fill),
+  .comp-bars :global(.comp-fill) {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+  }
+
+  .comp-bars :global(.comp-fill.is-muted) {
+    background-color: rgba(89, 94, 102, 0.45);
+  }
+
+  .origin-list :global(.origin-val) {
+    text-align: right;
+    font-size: 0.75rem;
+  }
+
+  .origin-list :global(.origin-val span) {
+    color: var(--color-muted-foreground);
+  }
+
+  .panel-foot {
+    margin-top: 1.125rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .panel-foot :global(strong) {
+    color: var(--color-foreground);
+  }
+
+  .funnel-list :global(.funnel-row) {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr) 1.75rem;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .funnel-list :global(.funnel-stage) {
+    font-size: 0.6875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .funnel-list :global(.funnel-bar) {
+    height: 1.625rem;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+  }
+
+  .funnel-list :global(.funnel-bar-fill) {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-left: 0.45rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    opacity: 0.88;
+    color: #ffffff;
+    font-size: 0.625rem;
+    font-weight: 600;
+  }
+
+  .funnel-list :global(.funnel-num) {
+    text-align: right;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .stat-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .stat-big {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .stat-caption {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .stat-icon {
+    margin-bottom: 0.2rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .month-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .month-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .month-divider {
+    padding-left: 1rem;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .comp-bars :global(.comp-row) {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr) 3.25rem;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .comp-bars :global(.comp-label) {
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .comp-bars :global(.comp-val) {
+    text-align: right;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .prop-perf-rows {
+    margin: 0 -1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .prop-perf-rows :global(.perf-row) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .prop-perf-rows :global(.perf-row:last-child) {
+    border-bottom: 0;
+  }
+
+  .prop-perf-rows :global(.perf-title-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .prop-perf-rows :global(.perf-title-row strong) {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .prop-perf-rows :global(.perf-price) {
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .prop-perf-rows :global(.perf-addr) {
+    margin-top: 0.15rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .prop-perf-rows :global(.perf-tags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+  }
+
+  .prop-perf-rows :global(.perf-no-ads) {
+    font-size: 0.6875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .prop-perf-rows :global(.perf-stats) {
+    display: flex;
+    gap: 1.25rem;
+    text-align: right;
+  }
+
+  .prop-perf-rows :global(.perf-stats small) {
+    display: block;
+    font-size: 0.6875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .prop-perf-rows :global(.perf-stats strong) {
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  @media (min-width: 640px) {
+    .three-cols-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .prop-perf-rows :global(.perf-row) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .prop-perf-rows :global(.perf-stats) {
+      flex-shrink: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .two-cols-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,588 @@
+---
+import Icono from '../Icono.astro';
+import { CRM_BRAND } from '../../data/sitio';
+---
+
+<div class="web-stack" data-web-analytics>
+  <div class="kpi-4">
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <h2>Vistas de propiedades</h2>
+          <p data-web-views-sub>Personas que abrieron una ficha</p>
+        </div>
+      </div>
+      <div class="kpi-stat-row">
+        <div>
+          <p class="kpi-big tabular-nums" data-web-views>0</p>
+          <p class="kpi-note tabular-nums" data-web-sessions>en 0 visitas al sitio</p>
+        </div>
+        <Icono name="eye" size={20} class="kpi-icon text-primary" />
+      </div>
+    </section>
+
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <h2>Consultas desde la web</h2>
+          <p>WhatsApp y formulario de contacto</p>
+        </div>
+      </div>
+      <div class="kpi-stat-row">
+        <div>
+          <p class="kpi-big tabular-nums" data-web-inquiries>0</p>
+          <p class="kpi-note tabular-nums" data-web-inquiries-sub>0 WhatsApp · 0 formulario</p>
+        </div>
+        <Icono name="whatsapp" size={20} class="kpi-icon wa-kpi-icon" />
+      </div>
+    </section>
+
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <h2>Vistas que consultan</h2>
+          <p>Porcentaje de fichas que generan consulta</p>
+        </div>
+      </div>
+      <div class="kpi-stat-row">
+        <div>
+          <p class="kpi-big tabular-nums" data-web-rate>0%</p>
+          <p class="kpi-note" data-web-rate-sub>Rendimiento parejo</p>
+        </div>
+        <Icono name="mouse-pointer-click" size={20} class="kpi-icon text-primary" />
+      </div>
+    </section>
+
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <h2>Pedidos de tasación</h2>
+          <p>Solicitudes desde /tasaciones</p>
+        </div>
+      </div>
+      <div class="kpi-stat-row">
+        <div>
+          <p class="kpi-big tabular-nums" data-web-valuations>0</p>
+          <p class="kpi-note" data-web-valuations-sub>propietarios interesados</p>
+        </div>
+        <Icono name="calculator" size={20} class="kpi-icon muted-icon" />
+      </div>
+    </section>
+  </div>
+
+  <div class="two-panels">
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <h2>Recorrido en la web: vistas vs. consultas</h2>
+          <p data-web-funnel-sub>Paso a paso de los visitantes</p>
+        </div>
+      </div>
+      <div class="web-funnel" data-web-funnel></div>
+    </section>
+
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <h2>Cómo te contactan y desde dónde</h2>
+          <p>Canales elegidos, uso del mapa y tipo de dispositivo</p>
+        </div>
+      </div>
+
+      <div class="channel-stack">
+        <div>
+          <div class="bar-label-row">
+            <span>Medio de consulta</span>
+            <span class="tabular-nums muted-txt" data-web-channel-label></span>
+          </div>
+          <div class="split-bar">
+            <div class="split-wa" data-bar-wa></div>
+            <div class="split-form" data-bar-form></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="bar-label-row">
+            <span class="inline-icon-label">
+              <Icono name="smartphone" size={14} class="text-primary" />
+              <span>Desde dónde navegan</span>
+            </span>
+            <span class="tabular-nums muted-txt" data-web-device-label></span>
+          </div>
+          <div class="split-bar">
+            <div class="split-primary" data-bar-mobile></div>
+            <div class="split-muted" data-bar-desktop></div>
+          </div>
+        </div>
+
+        <div class="map-stats-grid">
+          <div class="mini-stat-box">
+            <span class="mini-stat-head">
+              <Icono name="compass" size={14} class="text-primary" />
+              <span>Toques en el mapa</span>
+            </span>
+            <strong class="tabular-nums" data-web-map-pins>0</strong>
+            <small>Propiedades elegidas por zona</small>
+          </div>
+
+          <div class="mini-stat-box">
+            <span class="mini-stat-head">
+              <Icono name="smartphone" size={14} class="text-primary" />
+              <span>Mapa ampliado</span>
+            </span>
+            <strong class="tabular-nums" data-web-map-expands>0</strong>
+            <small>Veces abierto en celular</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card panel">
+    <div class="panel-head">
+      <div>
+        <h2>Vistas vs. consultas por propiedad</h2>
+        <p>Detectá propiedades con muchas visitas pero pocas consultas para revisar precio o fotos</p>
+      </div>
+      <div
+        role="group"
+        aria-label="Filtrar rendimiento por propiedad"
+        class="segmented-tabs"
+        data-sliding-tabs="pill"
+      >
+        <button type="button" class="is-active" data-web-conv="todas">Todas</button>
+        <button type="button" data-web-conv="baja" data-web-conv-baja-label>Baja conversión</button>
+        <button type="button" data-web-conv="alta">Mejor conversión</button>
+      </div>
+    </div>
+
+    <div class="table-rows" data-web-props-rows></div>
+  </section>
+
+  <div class="two-panels">
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <h2>Qué busca la gente en tu sitio</h2>
+          <p>Lo que más filtran quienes buscan propiedades</p>
+        </div>
+        <div
+          role="group"
+          aria-label="Dimensión de búsqueda"
+          class="segmented-tabs"
+          data-sliding-tabs="pill"
+        >
+          <button type="button" class="is-active" data-demand-tab="filters">Filtros</button>
+          <button type="button" data-demand-tab="rooms">Ambientes</button>
+          <button type="button" data-demand-tab="types">Tipo</button>
+          <button type="button" data-demand-tab="operations">Operación</button>
+        </div>
+      </div>
+
+      <div class="bars-list" data-demand-bars></div>
+    </section>
+
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <h2>Resumen de interacciones en tu sitio</h2>
+          <p data-web-events-sub>Acciones registradas</p>
+        </div>
+        <div class="web-source-meta">
+          <a
+            href={CRM_BRAND.webPublicUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            class="landing-link"
+          >
+            <span>Abrir landing</span>
+            <Icono name="external-link" size={12} />
+          </a>
+          <span class="badge badge-brand" data-web-source-badge>
+            <Icono name="activity" size={12} />
+            <span data-web-source-text>Datos de muestra</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="events-list" data-web-events-list></div>
+    </section>
+  </div>
+</div>
+
+<style>
+  .web-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .kpi-4 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .two-panels {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .kpi-stat-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .kpi-big {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .kpi-note {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .kpi-icon {
+    margin-bottom: 0.25rem;
+  }
+
+  .wa-kpi-icon {
+    color: var(--color-whatsapp);
+  }
+
+  .muted-icon {
+    color: var(--color-muted-foreground);
+  }
+
+  .web-funnel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .web-funnel :global(.funnel-step-head) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .web-funnel :global(.funnel-step-label) {
+    font-weight: 600;
+  }
+
+  .web-funnel :global(.funnel-step-rate) {
+    margin-left: 0.35rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .web-funnel :global(.funnel-track) {
+    height: 1.25rem;
+    margin-top: 0.25rem;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+  }
+
+  .web-funnel :global(.funnel-fill) {
+    height: 100%;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    opacity: 0.88;
+    transition: width 220ms ease;
+  }
+
+  .channel-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .bar-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .muted-txt {
+    font-weight: 400;
+    color: var(--color-muted-foreground);
+  }
+
+  .inline-icon-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .split-bar {
+    display: flex;
+    height: 0.625rem;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+  }
+
+  .split-wa {
+    background-color: var(--color-whatsapp);
+  }
+
+  .split-form {
+    background-color: rgba(238, 118, 20, 0.35);
+  }
+
+  .split-primary {
+    background-color: var(--color-primary);
+  }
+
+  .split-muted {
+    background-color: rgba(89, 94, 102, 0.28);
+  }
+
+  .map-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .mini-stat-box {
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-soft);
+  }
+
+  .mini-stat-head {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .mini-stat-box strong {
+    display: block;
+    margin-top: 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .mini-stat-box small {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.6875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .table-rows {
+    margin: 0 -1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .table-rows :global(.metric-row) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .table-rows :global(.metric-row:last-child) {
+    border-bottom: 0;
+  }
+
+  .table-rows :global(.metric-row-title) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .table-rows :global(.metric-row-title strong) {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .table-rows :global(.metric-row-price) {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-muted-foreground);
+  }
+
+  .table-rows :global(.metric-row-sub) {
+    margin-top: 0.15rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .table-rows :global(.metric-cols) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    text-align: right;
+  }
+
+  .table-rows :global(.metric-cols small) {
+    display: block;
+    font-size: 0.6875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .table-rows :global(.metric-cols strong) {
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .table-rows :global(.conv-ok) {
+    color: var(--color-primary);
+  }
+
+  .table-rows :global(.conv-low) {
+    color: var(--color-warning);
+  }
+
+  .bars-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .bars-list :global(.bar-row) {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr) 5rem;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .bars-list :global(.bar-name) {
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .bars-list :global(.bar-track) {
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+  }
+
+  .bars-list :global(.bar-fill) {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+  }
+
+  .bars-list :global(.bar-val) {
+    text-align: right;
+    font-size: 0.75rem;
+  }
+
+  .bars-list :global(.bar-val span) {
+    color: var(--color-muted-foreground);
+  }
+
+  .events-list :global(.event-row) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.75rem;
+  }
+
+  .events-list :global(.event-row:first-child) {
+    padding-top: 0;
+  }
+
+  .events-list :global(.event-row:last-child) {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  /* Enlaces y estado de origen en la cabecera del resumen de eventos web */
+  .web-source-meta {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Acceso discreto hacia la landing pública configurada en PUBLIC_WEB_URL */
+  .landing-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-card);
+    color: var(--color-foreground);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  }
+
+  .landing-link:hover {
+    border-color: var(--color-accent-2);
+    color: var(--color-accent-2);
+    background-color: var(--color-secondary);
+  }
+
+  .landing-link:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .landing-link {
+      transition: none;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .kpi-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .table-rows :global(.metric-row) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .table-rows :global(.metric-cols) {
+      display: flex;
+      gap: 1.25rem;
+      flex-shrink: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .two-panels {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .kpi-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>
