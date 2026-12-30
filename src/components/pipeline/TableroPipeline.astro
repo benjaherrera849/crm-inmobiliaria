@@ -1,0 +1,237 @@
+---
+---
+
+<div data-pipeline-view>
+  <header class="page-head">
+    <div>
+      <h1>Pipeline</h1>
+      <p>Mové las tarjetas para actualizar cada oportunidad.</p>
+    </div>
+
+    <div
+      role="group"
+      aria-label="Sección del pipeline"
+      class="segmented-tabs"
+      data-sliding-tabs="pill"
+    >
+      <button type="button" class="is-active" data-pipeline-section="captacion">Captación</button>
+      <button type="button" data-pipeline-section="operaciones">Operaciones</button>
+    </div>
+  </header>
+
+  <div class="subtabs-bar is-hidden" data-operation-bar>
+    <div
+      role="group"
+      aria-label="Tipo de operación"
+      class="segmented-tabs sub-tabs"
+      data-sliding-tabs="pill"
+    >
+      <button type="button" class="is-active" data-pipeline-op="venta">Venta</button>
+      <button type="button" data-pipeline-op="alquiler">Alquiler</button>
+    </div>
+  </div>
+
+  <div class="kanban-scroll no-scrollbar" data-kanban-board></div>
+</div>
+
+<script>
+  import { initTableroPipeline } from '../../utils/tablero-pipeline';
+  initTableroPipeline();
+</script>
+
+<style>
+  .subtabs-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .sub-tabs {
+    background-color: var(--color-card);
+  }
+
+  /* Pista horizontal del Kanban con snap por columna en móvil */
+  .kanban-scroll {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -1rem;
+    padding: 0 1rem 1rem;
+  }
+
+  .kanban-scroll :global(.kanban-col) {
+    display: flex;
+    flex-direction: column;
+    width: 16.75rem;
+    min-height: 32rem;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .kanban-scroll :global(.kanban-col.is-over) {
+    border-color: var(--color-border-brand);
+    background-color: var(--color-accent);
+  }
+
+  .kanban-scroll :global(.kanban-col-head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 2.85rem;
+    padding: 0 0.875rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .kanban-scroll :global(.kanban-col-head h2) {
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .kanban-scroll :global(.kanban-col-head span) {
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .kanban-scroll :global(.kanban-col-body) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .kanban-scroll :global(.kanban-empty) {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--color-border);
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  /* Tarjeta blanca elevada sobre la columna crema */
+  .kanban-scroll :global(.kanban-card) {
+    padding: 0.875rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-card);
+    box-shadow: var(--shadow-xs);
+    cursor: grab;
+    transition:
+      border-color 150ms ease,
+      box-shadow 200ms ease,
+      opacity 150ms ease;
+  }
+
+  .kanban-scroll :global(.kanban-card:hover) {
+    border-color: var(--color-border-brand);
+    box-shadow: var(--shadow-hover-brand);
+  }
+
+  .kanban-scroll :global(.kanban-card.is-dragging) {
+    opacity: 0.4;
+    cursor: grabbing;
+  }
+
+  .kanban-scroll :global(.kanban-card-top) {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .kanban-scroll :global(.kanban-card-top h3) {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .kanban-scroll :global(.kanban-card-sub) {
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .kanban-scroll :global(.kanban-grip) {
+    color: var(--color-muted-foreground);
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  .kanban-scroll :global(.kanban-card-mid) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .kanban-scroll :global(.kanban-days) {
+    font-size: 0.6875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .kanban-scroll :global(.kanban-card-foot) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding-top: 0.625rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .kanban-scroll :global(.kanban-agent) {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    font-size: 0.6875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .kanban-scroll :global(.kanban-wa-pill) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: 1.5rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--color-border-whatsapp);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-whatsapp-soft);
+    color: var(--color-whatsapp);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+
+  .kanban-scroll :global(.kanban-wa-pill:hover) {
+    background-color: var(--color-whatsapp);
+    color: #ffffff;
+  }
+
+  @media (min-width: 640px) {
+    .kanban-scroll {
+      margin: 0 -1.5rem;
+      padding: 0 1.5rem 1rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .kanban-scroll {
+      margin: 0 -2rem;
+      padding: 0 2rem 1rem;
+    }
+  }
+</style>
