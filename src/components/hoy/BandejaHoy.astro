@@ -1,0 +1,371 @@
+---
+import Icono from '../Icono.astro';
+---
+
+<div class="hoy-wrap" data-today-view>
+  <header class="page-head">
+    <div>
+      <h1>Buenas, Lucas</h1>
+      <p data-today-summary>Cargando pendientes del día...</p>
+    </div>
+  </header>
+
+  {/* Píldoras rápidas de acceso directo a cada bloque con pendientes */}
+  <nav aria-label="Resumen rápido del día" class="today-pills is-hidden" data-today-pills></nav>
+
+  {/* Estado vacío cuando no hay consultas, visitas, seguimientos ni cobros vencidos */}
+  <section class="card all-clear is-hidden" data-today-clear>
+    <span class="clear-circle">
+      <Icono name="check-circle" size={22} />
+    </span>
+    <h2>Todo al día</h2>
+    <p>No tenés consultas sin responder, visitas, seguimientos ni cobros vencidos.</p>
+  </section>
+
+  <div class="urgent-stack" data-today-blocks>
+    <section id="bloque-nuevos" class="card urgent-card is-hidden" data-block="new">
+      <div class="urgent-head">
+        <div class="urgent-title">
+          <Icono name="user-plus" size={16} class="urgent-icon" />
+          <h2>Consultas sin responder</h2>
+        </div>
+        <span class="badge badge-neutral tabular-nums" data-block-count="new">0</span>
+      </div>
+      <div class="urgent-list" data-block-list="new"></div>
+    </section>
+
+    <section id="bloque-visitas" class="card urgent-card is-hidden" data-block="visit">
+      <div class="urgent-head">
+        <div class="urgent-title">
+          <Icono name="calendar" size={16} class="urgent-icon" />
+          <h2>Visitas de hoy</h2>
+        </div>
+        <span class="badge badge-neutral tabular-nums" data-block-count="visit">0</span>
+      </div>
+      <div class="urgent-list" data-block-list="visit"></div>
+    </section>
+
+    <section id="bloque-seguimientos" class="card urgent-card is-hidden" data-block="followup">
+      <div class="urgent-head">
+        <div class="urgent-title">
+          <Icono name="clock" size={16} class="urgent-icon" />
+          <h2>Seguimientos para hoy</h2>
+        </div>
+        <span class="badge badge-neutral tabular-nums" data-block-count="followup">0</span>
+      </div>
+      <div class="urgent-list" data-block-list="followup"></div>
+    </section>
+
+    <section id="bloque-cobros" class="card urgent-card is-hidden" data-block="rent">
+      <a href="/cobros" class="rent-alert-row">
+        <div class="rent-alert-left">
+          <span class="rent-alert-icon">
+            <Icono name="wallet" size={16} />
+          </span>
+          <div class="rent-alert-copy">
+            <strong>Cobros vencidos</strong>
+            <p class="tabular-nums" data-rent-alert-text></p>
+          </div>
+        </div>
+        <span class="rent-alert-link">
+          <span>Ver cobros</span>
+          <Icono name="arrow-right" size={14} />
+        </span>
+      </a>
+    </section>
+  </div>
+</div>
+
+<script>
+  import { initBandejaHoy } from '../../utils/bandeja-hoy';
+  initBandejaHoy();
+</script>
+
+<style>
+  .hoy-wrap {
+    max-width: 56rem;
+    margin: 0 auto;
+  }
+
+  /* Píldoras de resumen clicables para saltar directo a cada sección */
+  .today-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .today-pills :global(.summary-pill) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-card);
+    color: var(--color-foreground);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--shadow-xs);
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .today-pills :global(.summary-pill:hover) {
+    border-color: var(--color-border-brand);
+    background-color: var(--color-hover);
+  }
+
+  .today-pills :global(.summary-pill.is-danger) {
+    border-color: rgba(201, 59, 43, 0.25);
+    background-color: var(--color-destructive-soft);
+    color: var(--color-destructive);
+  }
+
+  .all-clear {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3.5rem 1.5rem;
+    text-align: center;
+  }
+
+  .clear-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+  }
+
+  .all-clear h2 {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .all-clear p {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .urgent-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .urgent-card {
+    overflow: hidden;
+  }
+
+  .urgent-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: 3rem;
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .urgent-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .urgent-title h2 {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .urgent-title :global(.urgent-icon) {
+    color: var(--color-muted-foreground);
+  }
+
+  .urgent-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .urgent-list :global(.lead-row) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      transform 220ms ease,
+      opacity 220ms ease;
+  }
+
+  .urgent-list :global(.lead-row:last-child) {
+    border-bottom: 0;
+  }
+
+  .urgent-list :global(.lead-row:hover) {
+    background-color: var(--color-hover);
+  }
+
+  .urgent-list :global(.lead-row.is-exiting) {
+    pointer-events: none;
+    transform: translateX(-0.5rem) scale(0.99);
+    opacity: 0;
+  }
+
+  .urgent-list :global(.lead-row-main) {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .urgent-list :global(.lead-row-top) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .urgent-list :global(.lead-row-name) {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  .urgent-list :global(.lead-row:hover .lead-row-name) {
+    color: var(--color-primary);
+  }
+
+  .urgent-list :global(.lead-row-sub) {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .urgent-list :global(.lead-row-actions) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .urgent-list :global(.lead-row-meta) {
+    font-size: 0.6875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .urgent-list :global(.quick-btns) {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .urgent-list :global(.btn-wa-row) {
+    position: relative;
+  }
+
+  .urgent-list :global(.btn-wa-row.has-unread) {
+    border-color: var(--color-border-whatsapp);
+    background-color: var(--color-whatsapp-soft);
+    color: var(--color-whatsapp);
+  }
+
+  .urgent-list :global(.btn-wa-row:hover) {
+    border-color: var(--color-border-whatsapp);
+    background-color: var(--color-whatsapp-soft);
+    color: var(--color-whatsapp);
+  }
+
+  .urgent-list :global(.wa-dot) {
+    position: absolute;
+    top: -0.35rem;
+    right: -0.35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-whatsapp);
+    color: #ffffff;
+    font-size: 0.625rem;
+    font-weight: 700;
+  }
+
+  /* Fila alerta de cobros vencidos */
+  .rent-alert-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem 1rem;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+  }
+
+  .rent-alert-row:hover {
+    background-color: var(--color-hover);
+  }
+
+  .rent-alert-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .rent-alert-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    background-color: var(--color-destructive-soft);
+    color: var(--color-destructive);
+  }
+
+  .rent-alert-copy strong {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .rent-alert-copy p {
+    margin-top: 0.125rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .rent-alert-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  @media (min-width: 640px) {
+    .urgent-list :global(.lead-row) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .urgent-list :global(.lead-row-actions) {
+      justify-content: flex-end;
+    }
+  }
+</style>
