@@ -1,0 +1,237 @@
+---
+---
+
+<div data-cobros-view>
+  <header class="page-head">
+    <div>
+      <h1>Cobros del mes</h1>
+      <p>Seguimiento de alquileres de diciembre en Olavarría.</p>
+    </div>
+  </header>
+
+  <section aria-label="Resumen de cobros" class="kpi-grid">
+    <div class="card kpi-card">
+      <p class="kpi-label">Pagaron</p>
+      <p class="kpi-value tabular-nums">
+        <span data-kpi-paid>0</span>
+        <small data-kpi-total>de 0</small>
+      </p>
+    </div>
+
+    <div class="card kpi-card">
+      <p class="kpi-label">Faltan</p>
+      <div class="kpi-pending-row">
+        <p class="kpi-value tabular-nums" data-kpi-pending>0</p>
+        <span class="overdue-pill is-hidden" data-kpi-overdue-wrap>
+          <span class="overdue-dot"></span>
+          <span class="tabular-nums" data-kpi-overdue>0 vencidos</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="card kpi-card">
+      <p class="kpi-label">Monto pendiente</p>
+      <p class="kpi-value tabular-nums" data-kpi-amount>$ 0</p>
+    </div>
+  </section>
+
+  <div class="tabs-bar">
+    <div
+      role="group"
+      aria-label="Estado de cobros"
+      class="segmented-tabs cobros-tabs"
+      data-sliding-tabs="pill"
+    >
+      <button type="button" class="is-active" data-cobros-tab="pendientes">
+        Pendientes (<span class="tabular-nums" data-tab-count="pendientes">0</span>)
+      </button>
+      <button type="button" data-cobros-tab="pagados">
+        Pagados (<span class="tabular-nums" data-tab-count="pagados">0</span>)
+      </button>
+    </div>
+  </div>
+
+  <section class="card charges-card">
+    <div class="empty-state is-hidden" data-cobros-empty></div>
+    <div class="charges-list" data-cobros-list></div>
+  </section>
+</div>
+
+<script>
+  import { initGestionCobros } from '../../utils/gestion-cobros';
+  initGestionCobros();
+</script>
+
+<style>
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .kpi-card {
+    padding: 1rem 1.125rem;
+  }
+
+  .kpi-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-muted-foreground);
+  }
+
+  .kpi-value {
+    margin-top: 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .kpi-value small {
+    margin-left: 0.25rem;
+    font-family: var(--font-app);
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--color-muted-foreground);
+  }
+
+  .kpi-pending-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+  }
+
+  .overdue-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-destructive);
+  }
+
+  .overdue-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-destructive);
+  }
+
+  .tabs-bar {
+    margin-bottom: 1rem;
+  }
+
+  .cobros-tabs {
+    background-color: var(--color-card);
+  }
+
+  .charges-card {
+    overflow: hidden;
+  }
+
+  .charges-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .charges-list :global(.charge-row) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    transition:
+      background-color 150ms ease,
+      transform 220ms ease,
+      opacity 220ms ease;
+  }
+
+  .charges-list :global(.charge-row:last-child) {
+    border-bottom: 0;
+  }
+
+  .charges-list :global(.charge-row:hover) {
+    background-color: var(--color-hover);
+  }
+
+  .charges-list :global(.charge-row.is-exiting) {
+    pointer-events: none;
+    transform: translateX(-0.5rem) scale(0.99);
+    opacity: 0;
+  }
+
+  .charges-list :global(.charge-left) {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .charges-list :global(.charge-head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .charges-list :global(.charge-head h2) {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .charges-list :global(.charge-addr) {
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .charges-list :global(.charge-right) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .charges-list :global(.charge-amount) {
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .charges-list :global(.charge-due) {
+    margin-top: 0.1rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .charges-list :global(.charge-due.is-overdue) {
+    font-weight: 600;
+    color: var(--color-destructive);
+  }
+
+  .charges-list :global(.charge-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .kpi-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .charges-list :global(.charge-row) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .charges-list :global(.charge-right) {
+      justify-content: flex-end;
+    }
+
+    .charges-list :global(.charge-amount-col) {
+      text-align: right;
+    }
+  }
+</style>
