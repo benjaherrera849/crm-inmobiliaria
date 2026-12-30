@@ -1,0 +1,11 @@
+# Dependencias y build
+node_modules/
+dist/
+.astro/
+
+# Variables locales y sistema
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
