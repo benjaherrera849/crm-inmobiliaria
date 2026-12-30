@@ -1,0 +1,347 @@
+---
+import Icono from '../Icono.astro';
+import { CRM_BRAND } from '../../data/sitio';
+---
+
+<div data-propiedades-view>
+  <header class="page-head">
+    <div>
+      <h1>Propiedades</h1>
+      <p class="tabular-nums" data-prop-counts>Cargando propiedades...</p>
+    </div>
+
+    <div class="head-actions">
+      <a
+        href={CRM_BRAND.webPublicUrl}
+        target="_blank"
+        rel="noreferrer noopener"
+        class="btn btn-outline"
+      >
+        <span>Ver web pública</span>
+        <Icono name="external-link" size={14} />
+      </a>
+
+      <button type="button" class="btn btn-primary advanced-hover" data-open-new-prop>
+        <Icono name="plus" size={15} />
+        <span>Nueva propiedad</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="card filters-card" aria-label="Filtros de propiedades">
+    <div class="search-wrap">
+      <Icono name="search" size={16} class="search-icon" />
+      <input
+        type="search"
+        placeholder="Buscar por título, dirección o barrio de Olavarría..."
+        aria-label="Buscar propiedades"
+        class="field-input search-input"
+        data-prop-search
+      />
+    </div>
+
+    <div class="filters-row">
+      <div class="filter-group" role="group" aria-label="Filtrar por operación">
+        <button type="button" class="filter-chip is-active" data-prop-op="todas">Todas</button>
+        <button type="button" class="filter-chip" data-prop-op="venta">En venta</button>
+        <button type="button" class="filter-chip" data-prop-op="alquiler">En alquiler</button>
+      </div>
+
+      <span class="filter-divider" aria-hidden="true"></span>
+
+      <div class="filter-group" role="group" aria-label="Filtrar por publicación">
+        <button type="button" class="filter-chip is-active" data-prop-status="todos">
+          Todos los estados
+        </button>
+        <button type="button" class="filter-chip" data-prop-status="activa">Publicadas</button>
+        <button type="button" class="filter-chip" data-prop-status="inactiva">Borradores</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card empty-box is-hidden" data-prop-empty>
+    <p>No encontramos propiedades que coincidan con los filtros actuales.</p>
+    <button type="button" class="btn btn-outline btn-sm" data-prop-clear>Limpiar filtros</button>
+  </section>
+
+  <ul class="props-list" data-prop-list></ul>
+</div>
+
+<script>
+  import { initAbmPropiedades } from '../../utils/abm-propiedades';
+  initAbmPropiedades();
+</script>
+
+<style>
+  .head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .filters-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .search-wrap {
+    position: relative;
+  }
+
+  .search-wrap :global(.search-icon) {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-muted-foreground);
+    pointer-events: none;
+  }
+
+  .search-input {
+    padding-left: 2.35rem;
+  }
+
+  .filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .filter-divider {
+    display: none;
+    width: 1px;
+    height: 1.125rem;
+    margin: 0 0.25rem;
+    background-color: var(--color-border);
+  }
+
+  .filter-chip {
+    min-height: 2rem;
+    padding: 0 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-soft);
+    color: var(--color-muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .filter-chip:hover {
+    background-color: var(--color-hover);
+    border-color: var(--color-border-brand);
+    color: var(--color-foreground);
+  }
+
+  .filter-chip.is-active {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  .empty-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 2.5rem 1.25rem;
+    border-style: dashed;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .props-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .props-list :global(.prop-row) {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.875rem;
+    transition:
+      border-color 150ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .props-list :global(.prop-row:hover) {
+    border-color: var(--color-border-brand);
+    box-shadow: var(--shadow-hover-brand);
+  }
+
+  .props-list :global(.prop-thumb) {
+    width: 100%;
+    height: 9rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .props-list :global(.prop-thumb img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .props-list :global(.prop-body) {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .props-list :global(.prop-title-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .props-list :global(.prop-title-row h2) {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .props-list :global(.prop-loc) {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .props-list :global(.prop-loc svg) {
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .props-list :global(.prop-price) {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .props-list :global(.prop-specs) {
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .props-list :global(.prop-controls) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .props-list :global(.switch-wrap) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .props-list :global(.switch-label) {
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .props-list :global(.prop-switch) {
+    position: relative;
+    width: 2.5rem;
+    height: 1.375rem;
+    padding: 0;
+    border: 1px solid var(--color-input);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .props-list :global(.prop-switch::after) {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 1rem;
+    height: 1rem;
+    border-radius: var(--radius-pill);
+    background-color: #ffffff;
+    box-shadow: var(--shadow-xs);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .props-list :global(.prop-switch[aria-checked='true']) {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+  }
+
+  .props-list :global(.prop-switch[aria-checked='true']::after) {
+    transform: translateX(1.125rem);
+  }
+
+  .props-list :global(.row-btns) {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .props-list :global(.btn-danger-icon:hover) {
+    border-color: rgba(201, 59, 43, 0.35);
+    background-color: var(--color-destructive-soft);
+    color: var(--color-destructive);
+  }
+
+  @media (min-width: 640px) {
+    .filter-divider {
+      display: block;
+    }
+
+    .props-list :global(.prop-row) {
+      flex-direction: row;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .props-list :global(.prop-thumb) {
+      width: 6.25rem;
+      height: 6.25rem;
+    }
+
+    .props-list :global(.switch-label) {
+      display: none;
+    }
+
+    .props-list :global(.prop-controls) {
+      justify-content: flex-end;
+    }
+  }
+</style>
